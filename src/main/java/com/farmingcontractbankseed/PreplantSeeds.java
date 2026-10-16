@@ -6,6 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.IntUnaryOperator;
+import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.plugins.timetracking.farming.Produce;
 
@@ -53,6 +54,7 @@ final class PreplantSeeds
 			case VarbitID.FARMING_TRANSMIT_G:
 			case VarbitID.FARMING_TRANSMIT_H:
 			case VarbitID.FARMING_TRANSMIT_I:
+			case VarbitID.FARMING_TRANSMIT_J:
 			case VarbitID.FARMING_TRANSMIT_K:
 			case VarbitID.FARMING_TRANSMIT_L:
 				return true;
@@ -75,6 +77,7 @@ final class PreplantSeeds
 			case VarbitID.FARMING_TRANSMIT_K: return new Color(0xEF5350); // Fruit tree: red
 			case VarbitID.FARMING_TRANSMIT_L: return new Color(0x7E57C2); // Celastrus: violet
 			case VarbitID.FARMING_TRANSMIT_I: return new Color(0xEEEEEE); // Redwood: white
+			case VarbitID.FARMING_TRANSMIT_J: return new Color(0xA1887F); // Hespori: brown
 			default: throw new IllegalArgumentException("Not a preplant patch varbit: " + varbit);
 		}
 	}
@@ -109,6 +112,10 @@ final class PreplantSeeds
 		addIfReady(patches, config.fruitTree(), GuildPatchState.Type.FRUIT_TREE, VarbitID.FARMING_TRANSMIT_K, varbits);
 		addIfReady(patches, config.celastrus(), GuildPatchState.Type.CELASTRUS, VarbitID.FARMING_TRANSMIT_L, varbits);
 		addIfReady(patches, config.redwood(), GuildPatchState.Type.REDWOOD, VarbitID.FARMING_TRANSMIT_I, varbits);
+		if (config.hespori() && GuildPatchState.Type.HESPORI.isReadyToPreplant(varbits.applyAsInt(VarbitID.FARMING_TRANSMIT_J)))
+		{
+			patches.add(new Patch(VarbitID.FARMING_TRANSMIT_J, ItemID.HESPORI_SEED, -1));
+		}
 		return patches;
 	}
 

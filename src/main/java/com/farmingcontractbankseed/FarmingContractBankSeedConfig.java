@@ -39,13 +39,16 @@ public interface FarmingContractBankSeedConfig extends Config
 	@ConfigItem(keyName = "redwood", name = "Redwood", description = "Preplant a redwood tree", position = 10)
 	default PreplantChoice.Redwood redwood() { return PreplantChoice.Redwood.NONE; }
 
-	@ConfigItem(keyName = "compost", name = "Compost", description = "Compost item to show alongside contract or preplant seeds", position = 11)
+	@ConfigItem(keyName = "hespori", name = "Preplant Hespori", description = "Show a Hespori seed only when the patch is empty or fully grown, never while growing", position = 11)
+	default boolean hespori() { return true; }
+
+	@ConfigItem(keyName = "compost", name = "Compost", description = "Compost item to show alongside contract or preplant seeds", position = 12)
 	default CompostChoice compost() { return CompostChoice.NONE; }
 
-	@ConfigItem(keyName = "highlightPreplantPatches", name = "Highlight preplant patches", description = "Outline ready Farming Guild patches and their preplant seeds in your inventory", position = 12)
+	@ConfigItem(keyName = "highlightPreplantPatches", name = "Highlight preplant patches", description = "Outline ready Farming Guild patches and their preplant seeds in your inventory", position = 13)
 	default boolean highlightPreplantPatches() { return true; }
 
-	@ConfigItem(keyName = "highlightContractPatch", name = "Highlight contract patch", description = "Outline the ready contract patch and its seed or sapling in your inventory", position = 13)
+	@ConfigItem(keyName = "highlightContractPatch", name = "Highlight contract patch", description = "Outline the ready contract patch and its seed or sapling in your inventory", position = 14)
 	default boolean highlightContractPatch() { return true; }
 
 }

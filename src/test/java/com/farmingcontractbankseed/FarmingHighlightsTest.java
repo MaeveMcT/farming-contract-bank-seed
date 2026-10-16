@@ -64,6 +64,7 @@ public class FarmingHighlightsTest
 	public void contractTakesPriorityOnSamePatchButSharedSeedsRetainOtherPatchColours()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		when(config.northAllotment()).thenReturn(PreplantChoice.Allotment.WATERMELON);
 		when(config.southAllotment()).thenReturn(PreplantChoice.Allotment.WATERMELON);
 		FarmingContractManager manager = mock(FarmingContractManager.class);
@@ -95,6 +96,7 @@ public class FarmingHighlightsTest
 	public void plantingNewHerbContractStopsHighlightingItsPatchAndSeed()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		when(config.herb()).thenReturn(PreplantChoice.Herb.IRIT);
 		FarmingContractManager manager = mock(FarmingContractManager.class);
 		int herbVarbit = VarbitID.FARMING_TRANSMIT_E;
@@ -122,6 +124,7 @@ public class FarmingHighlightsTest
 	public void fullyGrownOtherHerbDoesNotBlockContractAndOverridesPreplant()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		when(config.herb()).thenReturn(PreplantChoice.Herb.IRIT);
 		FarmingContractManager manager = mock(FarmingContractManager.class);
 		when(manager.hasContract()).thenReturn(true);

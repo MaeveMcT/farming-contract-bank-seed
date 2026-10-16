@@ -170,6 +170,7 @@ public class BankSectionsTest
 		when(bank.find(ItemID.BUCKET_ULTRACOMPOST)).thenReturn(2);
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
 		when(config.compost()).thenReturn(CompostChoice.ULTRACOMPOST);
+		when(config.hespori()).thenReturn(false);
 		FarmingContractManager contracts = mock(FarmingContractManager.class);
 		when(contracts.hasContract()).thenReturn(true);
 		when(contracts.getContract()).thenReturn(Produce.WATERMELON);
@@ -306,9 +307,9 @@ public class BankSectionsTest
 		Method show = FarmingContractBankSeedPlugin.class.getDeclaredMethod("showBankSections");
 		show.setAccessible(true);
 		show.invoke(plugin);
-		assertEquals(5, children.size()); // Original item, seed, sapling, divider, title.
+		assertEquals(6, children.size()); // Original item, tree seed, sapling, Hespori seed, divider, title.
 		show.invoke(plugin);
-		assertEquals(5, children.size());
+		assertEquals(6, children.size());
 		plugin.shutDown();
 		assertEquals(Collections.singletonList(coins), children);
 	}

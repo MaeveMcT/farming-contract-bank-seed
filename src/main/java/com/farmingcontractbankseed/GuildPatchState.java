@@ -5,6 +5,7 @@ package com.farmingcontractbankseed;
  * Its per-patch prediction API is package-private; these are the WEEDS (unplanted)
  * DEAD and post-check-health (HARVESTABLE) varbit ranges for contract-eligible patches. Update these
  * ranges if RuneLite changes its farming state decoding.
+ * Hespori additionally accepts fully grown states so a replacement seed can be brought.
  */
 final class GuildPatchState
 {
@@ -47,6 +48,8 @@ final class GuildPatchState
 			new int[]{0, 7, 29, 255},
 			new int[]{23, 27},
 			new int[]{14, 17, 28, 28}),
+		// Empty (including weeds): 0–3 and 9; fully grown: 7–8. Growing: 4–6.
+		HESPORI(new int[]{0, 3, 9, 9}, new int[0], new int[]{7, 8}),
 		REDWOOD(
 			new int[]{0, 7},
 			new int[]{28, 36},

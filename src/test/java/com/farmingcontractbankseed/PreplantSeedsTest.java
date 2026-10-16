@@ -78,6 +78,7 @@ public class PreplantSeedsTest
 	public void woadAndLimpwurtPreplantsShowTheirSeedsOnlyWhenReady()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		PreplantChoice.Flower[] flowers = {PreplantChoice.Flower.WOAD, PreplantChoice.Flower.LIMPWURT};
 		int[] seeds = {ItemID.WOAD_SEED, ItemID.LIMPWURT_SEED};
 		for (int i = 0; i < flowers.length; i++)
@@ -90,10 +91,22 @@ public class PreplantSeedsTest
 	}
 
 	@Test
-	public void defaultsSelectNoPreplantSeeds()
+	public void hesporiIsEnabledByDefaultOnlyForEmptyOrFullyGrownStates()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		assertTrue(config.hespori());
+		for (int state = -1; state <= 255; state++)
+		{
+			final int value = state;
+			List<Integer> seeds = PreplantSeeds.itemIds(config,
+				id -> id == VarbitID.FARMING_TRANSMIT_J ? value : 0);
+			boolean ready = state >= 0 && state <= 3 || state >= 7 && state <= 9;
+			assertEquals("Hespori state " + state,
+				ready ? Arrays.asList(ItemID.HESPORI_SEED) : java.util.Collections.emptyList(), seeds);
+		}
+		when(config.hespori()).thenReturn(false);
 		assertTrue(PreplantSeeds.itemIds(config, id -> 0).isEmpty());
+		assertTrue(PreplantSeeds.itemIds(config, id -> 7).isEmpty());
 	}
 
 	@Test
@@ -128,13 +141,14 @@ public class PreplantSeedsTest
 		assertTrue(PreplantSeeds.isGuildPatchVarbit(VarbitID.FARMING_TRANSMIT_D));
 		assertTrue(PreplantSeeds.isGuildPatchVarbit(VarbitID.FARMING_TRANSMIT_K));
 		assertFalse(PreplantSeeds.isGuildPatchVarbit(VarbitID.BANK_CURRENTTAB));
-		assertFalse(PreplantSeeds.isGuildPatchVarbit(VarbitID.FARMING_TRANSMIT_J));
+		assertTrue(PreplantSeeds.isGuildPatchVarbit(VarbitID.FARMING_TRANSMIT_J));
 	}
 
 	@Test
 	public void northAndSouthAllotmentsHaveIndependentStates()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		when(config.northAllotment()).thenReturn(PreplantChoice.Allotment.WATERMELON);
 		when(config.southAllotment()).thenReturn(PreplantChoice.Allotment.ONION);
 
@@ -149,6 +163,7 @@ public class PreplantSeedsTest
 	public void checkedFruitTreeShowsBothSeedAndSapling()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		when(config.fruitTree()).thenReturn(PreplantChoice.FruitTree.APPLE);
 
 		assertTrue(PreplantSeeds.itemIds(config, id -> id == VarbitID.FARMING_TRANSMIT_K ? 34 : 0).isEmpty());
@@ -178,7 +193,7 @@ public class PreplantSeedsTest
 			assertTrue(colors.add(patch.color));
 			assertEquals(PreplantSeeds.colorFor(patch.varbit), patch.color);
 		}
-		assertEquals(10, colors.size());
+		assertEquals(11, colors.size());
 		assertEquals(new Color(0xFF9800), PreplantSeeds.colorFor(VarbitID.FARMING_TRANSMIT_B));
 		assertEquals(patches.get(0).seedId, patches.get(1).seedId);
 		assertNotEquals(patches.get(0).color, patches.get(1).color);
@@ -188,6 +203,7 @@ public class PreplantSeedsTest
 	public void readyPatchesKeepTheirOwnVarbitsAndMatchOnlyTheirSeeds()
 	{
 		FarmingContractBankSeedConfig config = mock(FarmingContractBankSeedConfig.class, CALLS_REAL_METHODS);
+		when(config.hespori()).thenReturn(false);
 		when(config.northAllotment()).thenReturn(PreplantChoice.Allotment.WATERMELON);
 		when(config.southAllotment()).thenReturn(PreplantChoice.Allotment.WATERMELON);
 		when(config.fruitTree()).thenReturn(PreplantChoice.FruitTree.APPLE);
@@ -213,6 +229,6 @@ public class PreplantSeedsTest
 
 		List<Integer> ids = PreplantSeeds.itemIds(config, id -> 0);
 		assertEquals(Arrays.asList(ItemID.WATERMELON_SEED, ItemID.DRAGONFRUIT_TREE_SEED,
-			ItemID.PLANTPOT_DRAGONFRUIT_SAPLING), ids);
+			ItemID.PLANTPOT_DRAGONFRUIT_SAPLING, ItemID.HESPORI_SEED), ids);
 	}
 }
